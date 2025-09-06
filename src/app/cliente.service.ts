@@ -17,7 +17,8 @@ export class ClienteService {
   }
 
 
-  obterStorage() : Cliente[] {
+
+  private obterStorage() : Cliente[] {
     const repositorioClientes = localStorage.getItem(ClienteService.REPO_CLIENTES);
     
     if (repositorioClientes){
@@ -28,5 +29,12 @@ export class ClienteService {
     const clientes:Cliente [] = [];
     localStorage.setItem(ClienteService.REPO_CLIENTES, JSON.stringify(clientes));
     return clientes;
+  }
+
+
+    pesquisarClientes(nome: string) : Cliente[] {
+    
+    return this.obterStorage();
+
   }
 }

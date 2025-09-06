@@ -6,6 +6,7 @@ export class Cliente {
     cpf?: string;
     email?: string;
     dataNascimento?: Date;
+    telefone?: string;
 
 
     static newCliente (){
