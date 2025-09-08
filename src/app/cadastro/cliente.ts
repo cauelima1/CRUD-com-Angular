@@ -7,8 +7,10 @@ export class Cliente {
     email?: string;
     dataNascimento?: Date;
     telefone?: string;
-
-
+    deletando?: boolean = false;    
+    uf?: string;
+    municipio?: string;
+    
     static newCliente (){
         const cliente = new Cliente();
         cliente.id = uuid();

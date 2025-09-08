@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Cliente } from './cadastro/cliente';
+import { CommonModule } from '@angular/common';
 
 @Injectable({
   providedIn: 'root'
@@ -16,8 +17,6 @@ export class ClienteService {
     localStorage.setItem(ClienteService.REPO_CLIENTES, JSON.stringify(storage));
   }
 
-
-
   private obterStorage() : Cliente[] {
     const repositorioClientes = localStorage.getItem(ClienteService.REPO_CLIENTES);
     
@@ -33,8 +32,33 @@ export class ClienteService {
 
 
     pesquisarClientes(nome: string) : Cliente[] {
-    
-    return this.obterStorage();
+      const clientes = this.obterStorage();
 
+      if(!nome){
+        return clientes;
+      } else {
+        return clientes.filter(c=> c.nome?.indexOf(nome) !== -1);
+      }
+  }
+
+  buscarClientePorId(id: string) : Cliente | undefined { 
+    const clientes = this.obterStorage();
+    return clientes.find(c => c.id === id);
+  }
+
+  atualizar(cliente: Cliente) {
+    const clientes = this.obterStorage();
+    clientes.forEach(c => {
+      if(c.id === cliente.id){
+        Object.assign(c, cliente);
+      }
+    })
+    localStorage.setItem(ClienteService.REPO_CLIENTES, JSON.stringify(clientes));
+  }
+
+  deletar(cliente: Cliente) {
+    const storage = this.obterStorage();
+    const novaLista = storage.filter(c => c.id !== cliente.id);
+    localStorage.setItem(ClienteService.REPO_CLIENTES, JSON.stringify(novaLista));
   }
 }
