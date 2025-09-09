@@ -69,7 +69,7 @@ export class Cadastro implements OnInit {
 
 
   salvar(){
-    if(!this.atualizando){
+     if(!this.atualizando){
       this.clienteService.salvar(this.cliente);
       this.cliente = Cliente.newCliente();
       this.mostrarMensagem('Cliente salvo com sucesso!');
@@ -100,5 +100,12 @@ export class Cadastro implements OnInit {
   mostrarMensagem(mensagem: string) {
     this.snack.open(mensagem, 'OK',{ duration: 3000});
   } 
+
+  limpar(){
+    this.cliente = Cliente.newCliente();
+    this.atualizando = false;
+    this.municipios = []; 
+    this.snack.open('Formulário limpo com sucesso!', 'OK', { duration: 3000 });
+  }
 
 }
